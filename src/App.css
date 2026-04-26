@@ -1,0 +1,139 @@
+/* Custom Animations */
+@keyframes scroll-indicator {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.animate-scroll-indicator {
+  animation: scroll-indicator 1.5s ease-in-out infinite;
+}
+
+/* Smooth transitions for all interactive elements */
+a, button {
+  transition: all 0.3s ease;
+}
+
+/* Image hover effects */
+.group:hover img {
+  transform: scale(1.05);
+}
+
+/* Focus states for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #5EBFB5;
+  outline-offset: 2px;
+}
+
+/* Custom button hover shadow */
+.btn-primary:hover {
+  box-shadow: 4px 4px 0px 0px rgba(31, 41, 55, 1);
+  transform: translate(-2px, -2px);
+}
+
+.btn-primary:active {
+  box-shadow: 2px 2px 0px 0px rgba(31, 41, 55, 1);
+  transform: translate(0, 0);
+}
+
+/* Section fade in on scroll - can be enhanced with JS */
+.section-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.section-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Form input states */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #5EBFB5;
+  box-shadow: 0 0 0 3px rgba(94, 191, 181, 0.1);
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Hero background animation */
+@keyframes hero-bg-zoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Card hover lift */
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* Text highlight animation */
+.highlight-text {
+  background: linear-gradient(120deg, #5EBFB5 0%, #5EBFB5 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: 0 88%;
+  transition: background-size 0.3s ease;
+}
+
+.highlight-text:hover {
+  background-size: 100% 100%;
+}
+
+/* Mobile menu animation */
+.mobile-menu-enter {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.mobile-menu-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Responsive utilities */
+@media (max-width: 640px) {
+  .container-main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .section-padding {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    color: #000;
+    background: #fff;
+  }
+}

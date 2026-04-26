@@ -1,0 +1,111 @@
+@import '@fontsource/oswald';
+@import '@fontsource/manrope';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --primary: #5EBFB5;
+    --primary-hover: #4AA89F;
+    --primary-dark: #3D8A82;
+    --accent-pink: #E091B5;
+    --accent-blue: #5A9BC9;
+    --accent-yellow: #F0D861;
+    --secondary: #1F2937;
+    --background: #FFFFFF;
+    --surface: #F8FAFC;
+    --surface-accent: #E2E8F0;
+    --text-main: #1F2937;
+    --text-muted: #64748B;
+    --success: #10B981;
+    --warning: #F59E0B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--text-main);
+    background-color: var(--background);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+/* Selection */
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Remove focus outline for mouse users */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-[#5EBFB5] text-white hover:bg-[#4AA89F] rounded-sm px-8 py-4 uppercase font-bold tracking-widest text-sm transition-all duration-300;
+    }
+    
+    .btn-primary:hover {
+        box-shadow: 4px 4px 0px 0px rgba(31, 41, 55, 1);
+    }
+    
+    .btn-secondary {
+        @apply bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white rounded-sm px-8 py-4 uppercase font-bold tracking-widest text-sm transition-all duration-300;
+    }
+    
+    .container-main {
+        @apply container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl;
+    }
+    
+    .section-padding {
+        @apply py-20 md:py-28 lg:py-32;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
